@@ -1,0 +1,360 @@
+/* ==========================
+   تعريف المتغيرات (Colors, Transitions)
+   ========================== */
+:root {
+    --primary-dark: #38081d;       /* لون داكن أساسي */
+    --pink-light: #ec91b8;         /* وردي فاتح */
+    --accent-gold: #d4af37;        /* ذهبي للتأثيرات */
+    --white: #ffffff;               /* أبيض */
+    --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1); /* انتقال سلس */
+}
+
+/* ==========================
+   تهيئة عامة لكل العناصر
+   ========================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html, body {
+    font-family: 'Tajawal', sans-serif;
+    overflow-x: hidden; /* منع التمرير الأفقي */
+}
+
+/* ==========================
+   الهيدر (Header)
+   ========================== */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 5%;
+    background: rgba(0, 0, 0, 0.3); /* خلفية نصف شفافة */
+    backdrop-filter: blur(15px);     /* تأثير ضبابي */
+    -webkit-backdrop-filter: blur(15px);
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 2000;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+}
+
+.logo {
+    font-weight: 900;
+    font-size: 1.4rem;
+    color: var(--pink-light);
+    white-space: nowrap; /* منع تكسير النص */
+}
+
+nav {
+    display: flex;
+    gap: 15px; /* مسافة بين الروابط */
+}
+
+nav a {
+    color: var(--white);
+    text-decoration: none;
+    font-size: 0.9rem;
+    transition: 0.3s;
+    padding: 5px 10px;
+}
+
+nav a:hover {
+    color: var(--accent-gold); /* تغير اللون عند المرور */
+}
+
+/* ==========================
+   السلايدر الرئيسي (Hero Slider)
+   ========================== */
+.hero-slider {
+    position: relative;
+    height: 100vh; /* يغطي كامل الشاشة */
+    width: 100%;
+    overflow: hidden;
+    color: #fff;
+}
+
+.hero-bg {
+    position: absolute;
+    inset: 0;
+    background-size: cover;
+    background-position: center;
+    transition: transform 1s ease, opacity 1s ease;
+    z-index: 0;
+}
+
+/* حالة الاختفاء عند تغيير الصورة */
+.hero-bg.hide {
+    opacity: 0;
+    transform: scale(1.05);
+}
+
+/* ==========================
+   محتوى السلايدر (النصوص)
+   ========================== */
+.hero-content {
+    position: relative;
+    z-index: 3;
+    width: 90%;
+    max-width: 500px;
+    padding: 30px;
+    text-align: right;
+    color: #ffe8cf;
+    top: 50%;
+    right: 5%;
+    transform: translateY(-50%);
+    backdrop-filter: blur(10px); /* تأثير خلفي */
+    border-radius: 15px;
+    background: rgba(11, 60, 93, 0.25);
+    border: 1px solid rgba(255, 232, 207, 0.2);
+    overflow: hidden;
+}
+
+/* شريط جانبي زخرفي */
+.hero-content::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background: linear-gradient(to bottom, #522639, #ba6087, #d4af37);
+    z-index: -1;
+}
+
+.hero-content h1 {
+    font-size: 2rem;
+    margin-bottom: 15px;
+    position: relative;
+    padding-bottom: 10px;
+    opacity: 0;
+    transform: translateX(30px);
+    animation: textFade 0.9s ease forwards; /* أنيميشن عند التحميل */
+}
+
+.hero-content p {
+    font-size: 1rem;
+    line-height: 1.6;
+    opacity: 0;
+    transform: translateX(50px);
+    animation: textEntrance 1.2s ease forwards;
+    animation-delay: 0.8s;
+    color: rgba(255, 232, 207, 0.9);
+}
+
+.hero-content.animate h1,
+.hero-content.animate p {
+    animation: textFade 0.9s ease forwards;
+}
+
+/* ==========================
+   أنيميشن النصوص
+   ========================== */
+@keyframes textFade {
+    from { opacity: 0; transform: translateX(30px); }
+    to { opacity: 1; transform: translateX(0); }
+}
+
+@keyframes textEntrance {
+    0% { opacity: 0; transform: translateX(50px); }
+    100% { opacity: 1; transform: translateX(0); }
+}
+
+/* ==========================
+   الكروت (Cards)
+   ========================== */
+.cards {
+    position: absolute;
+    left: 5%;
+    bottom: 80px;
+    display: flex;
+    flex-direction: row;
+    gap: 15px;
+    z-index: 4;
+    width: auto;
+    flex-wrap: nowrap;
+    overflow-x: hidden;
+    padding: 10px 0;
+    max-width: 80%;
+}
+
+.card {
+    width: 130px;
+    height: 180px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    opacity: 0.6;
+    transform: scale(0.9);
+    transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+    flex-shrink: 0;
+}
+
+.card.active {
+    opacity: 1;
+    transform: scale(1.05);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
+}
+
+.card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.card:hover img {
+    transform: scale(1.1); /* تكبير الصورة عند المرور */
+}
+
+/* ==========================
+   الأسهم للتنقل بين الكروت
+   ========================== */
+.arrow {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    color: #522639;
+    border: none;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    font-size: 20px;
+    cursor: pointer;
+    z-index: 5;
+    background: rgba(255, 232, 207, 0.15);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 232, 207, 0.3);
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.arrow:hover {
+    background: rgba(212, 175, 55, 0.3);
+    transform: translateY(-50%) scale(1.1);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.3);
+}
+
+.arrow.left { left: 20px; }
+.arrow.right { right: 20px; }
+
+/* ==========================
+   النقاط (Dots) أسفل السلايدر
+   ========================== */
+.dots {
+    position: absolute;
+    bottom: 30px;
+    left: 50%;
+    transform: translateX(-50%);
+    display: flex;
+    gap: 12px;
+    z-index: 6;
+    background: rgba(0, 0, 0, 0.2);
+    backdrop-filter: blur(5px);
+    padding: 10px 20px;
+    border-radius: 30px;
+}
+
+.dot {
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: rgba(255, 232, 207, 0.4);
+    cursor: pointer;
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.dot.active {
+    background: #ba6087;
+    transform: scale(1.4);
+    box-shadow: 0 0 15px rgba(212, 175, 55, 0.6);
+}
+
+/* ==========================
+   أنيميشن تحميل الصفحة
+   ========================== */
+.hero-slider {
+    animation: pageLoad 1.5s ease-out;
+}
+
+@keyframes pageLoad {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* ==========================
+   تحسينات متجاوبة - Media Queries
+   ========================== */
+
+/* الشاشات الكبيرة جداً */
+@media (min-width: 1600px) {
+    .hero-content { max-width: 600px; right: 10%; }
+    .cards { left: 10%; bottom: 100px; }
+    .card { width: 180px; height: 240px; }
+}
+
+/* شاشات متوسطة وكبيرة */
+@media (max-width: 1350px) { .card { width: 140px; height: 190px; } .cards { gap: 12px; } }
+@media (max-width: 1230px) { 
+    .hero-content { width: 85%; max-width: 450px; padding: 25px; right: 5%; }
+    .hero-content h1 { font-size: 1.8rem; }
+    .hero-content p { font-size: 0.95rem; }
+    .cards { left: 3%; bottom: 90px; }
+    .card { width: 120px; height: 160px; }
+}
+
+/* الهواتف الكبيرة */
+@media (max-width: 768px) {
+    header { padding: 12px 4%; }
+    .logo { font-size: 1.2rem; }
+    nav { gap: 10px; }
+    nav a { font-size: 0.85rem; padding: 4px 8px; }
+    .hero-content { width: 90%; padding: 20px; right: 50%; transform: translate(50%, -50%); text-align: center; top: 40%; }
+    .hero-content::before { width: 100%; height: 5px; top: 0; left: 0; background: linear-gradient(to right, #522639, #ba6087, #d4af37); }
+    .hero-content h1 { font-size: 1.6rem; }
+    .hero-content p { font-size: 0.9rem; line-height: 1.5; }
+    .cards { left: 3%; bottom: 100px; max-width: 94%; gap: 10px; }
+    .card { width: 110px; height: 150px; }
+    .arrow { width: 45px; height: 45px; font-size: 18px; }
+    .arrow.left { left: 10px; }
+    .arrow.right { right: 10px; }
+}
+
+/* الهواتف الصغيرة */
+@media (max-width: 600px) {
+header { padding: 12px 4%; }
+    .logo { font-size: 1.2rem; }
+    nav { gap: 10px; }
+    nav a { font-size: 0.85rem; padding: 4px 8px; }
+    .hero-content { width: 95%; padding: 15px; top: 35%; }
+    .hero-content h1 { font-size: 1.5rem; margin-bottom: 10px; }
+    .hero-content p { font-size: 0.9rem; }
+    .cards { left: 50%; bottom: 120px; transform: translateX(-50%); justify-content: center; max-width: 95%; gap: 8px; }
+    .card { width: 90px; height: 130px; }
+    .arrow { width: 40px; height: 40px; font-size: 16px; }
+    .dots { bottom: 25px; padding: 8px 15px; }
+    .dot { width: 10px; height: 10px; }
+}
+
+/* الهواتف الصغيرة جداً */
+@media (max-width: 400px) {
+    .logo { font-size: 1rem; }
+    nav a { font-size: 0.7rem; padding: 3px 6px; }
+    .hero-content h1 { font-size: 1.3rem; }
+    .hero-content p { font-size: 0.8rem; }
+    .cards { bottom: 110px; gap: 6px; }
+    .card { width: 75px; height: 110px; }
+}
+
+/* الوضع الأفقي */
+@media (max-height: 600px) and (orientation: landscape) {
+    .hero-slider { height: 120vh; }
+    .hero-content { top: 45%; width: 60%; max-width: 400px; right: 5%; }
+    .cards { left: 5%; bottom: 60px; transform: none; }
+    .card { width: 100px; height: 130px; }
+    .dots { bottom: 15px; }
+}

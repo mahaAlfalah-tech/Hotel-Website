@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Booking | Five-Stars Hotel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="Booking.css">
+</head>
+<body>
+    <div class="app">
+        <header>
+            <div class="logo"><i class="fa-solid fa-hotel"></i> FIVE-STARS</div>
+            <nav>
+                <a href="index.html">الصفحة الرئيسية</a>
+                <a href="login.html">احجز الآن</a>
+            </nav>
+        </header>
+
+        <section class="hero">
+            <div class="hero-content">
+                <h1>استمتع بإقامتك المثالية</h1>
+                <p>احجز أفضل الفنادق بأسعار تنافسية، واكتشف إقامة مريحة تناسب ذوقك وميزانيتك.</p>
+            </div>
+
+            <form id="bookingForm" class="form" action="login.html">
+                <fieldset class="form-grid">
+                    <div class="form-group">
+                        <label>تاريخ الدخول</label>
+                        <input type="date" name="checkin" required>
+                    </div>
+                    <div class="form-group">
+                        <label>تاريخ الخروج</label>
+                        <input type="date" name="checkout" required>
+                    </div>
+                    <div class="form-group">
+                        <label>عدد الضيوف</label>
+                        <select name="guests" required>
+                            <option value="1">شخص واحد</option>
+                            <option value="2">شخصين</option>
+                            <option value="3">3 أشخاص</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label>نوع الغرف</label>
+                        <select name="roomType" required>
+                            <option value="single">غرفة فردية</option>
+                            <option value="double">غرفة زوجية</option>
+                            <option value="vip">غرفة VIP</option>
+                        </select>
+                    </div>
+                    <div class="form-group btn-container">
+                        <button type="submit" class="booking">احجز الآن</button>
+                    </div>
+                </fieldset>
+            </form>
+        </section>
+    </div>
+</body>
+</html>

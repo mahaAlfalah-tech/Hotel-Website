@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    
+    <!-- أيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    
+    <!-- خط Tajawal -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+    
+    <title>خدمات الغرف - FIVE-STARS</title>
+
+    <!-- رابط ملف CSS خارجي -->
+    <link rel="stylesheet" href="rooms.css">
+</head>
+<body>
+  
+    <!-- ======= الهيدر ======= -->
+    <header>
+        <!-- شعار الفندق -->
+        <div class="logo">
+            <i class="fa-solid fa-hotel"></i> FIVE-STARS
+        </div>
+        <!-- شريط التنقل -->
+        <nav>
+            <a href="index.html">الرئيسية</a>
+            <a href="offers.html">العروض</a>
+            <a href="#">اتصل بنا</a>
+        </nav>
+    </header>
+
+    <!-- ======= قسم السلايدر (Hero Slider) ======= -->
+    <section class="hero-slider">
+
+        <!-- الخلفية المتغيرة للسلايدر -->
+        <div class="hero-bg" id="heroBg"></div>
+
+        <!-- المحتوى النصي للسلايدر -->
+        <div class="hero-content">
+            <h1 id="heroTitle">جناح رئيسي فاخر</h1>
+            <p id="heroDesc">
+                استمتع بأقصى درجات الفخامة في جناحنا الرئيسي، مساحة واسعة تضم غرفة نوم رئيسية، صالة معيشة منفصلة، حمام فاخر، وتطل على أجمل المناظر
+            </p>
+        </div>
+
+        <!-- الكروت التفاعلية -->
+        <div class="cards">
+            <!-- Card 1 -->
+            <div class="card active revl delay"
+                data-img="https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg"
+                data-title="جناح رئيسي فاخر"
+                data-desc="استمتع بأقصى درجات الفخامة في جناحنا الرئيسي، مساحة واسعة تضم غرفة نوم رئيسية، صالة معيشة منفصلة، حمام فاخر، وتطل على أجمل المناظر">
+                <img src="https://images.pexels.com/photos/6782567/pexels-photo-6782567.jpeg" alt="جناح رئيسي">
+            </div>
+
+            <!-- Card 2 -->
+            <div class="card"
+                data-img="https://images.pexels.com/photos/6207949/pexels-photo-6207949.jpeg"
+                data-title="جناح فئة الأعمال"
+                data-desc="استمتع بأعلى درجات الرفاهية في غرفة النوم الرئيسية الفاخرة، مساحة واسعة تضم سريراً فاخراً وتطل على مناظر خلابة، مع تلبية كل احتياجاتك.">
+                <img src="https://images.pexels.com/photos/6207949/pexels-photo-6207949.jpeg" alt="جناح الأعمال">
+            </div>
+
+            <!-- Card 3 -->
+            <div class="card active"
+                data-img="https://images.pexels.com/photos/33197283/pexels-photo-33197283.jpeg"
+                data-title="غرفة زوجية كلاسيكية"
+                data-desc="استمتع بمساحات أنيقة وتجهيزات عصرية توفر أعلى مستويات الراحة، لتكون كل لحظة من إقامتك تجربة استثنائية بكل تفاصيلها">
+                <img src="https://images.pexels.com/photos/33197283/pexels-photo-33197283.jpeg" alt="غرفة زوجية">
+            </div>
+
+            <!-- Card 4 -->
+            <div class="card"
+                data-img="https://images.pexels.com/photos/33197289/pexels-photo-33197289.jpeg"
+                data-title="غرفة فردية"
+                data-desc="من مطاعم راقية إلى خدمات مخصصة على مدار الساعة، نحرص على تقديم تجربة ضيافة متكاملة تلبي تطلعات ضيوفنا وتفوق توقعاتهم.">
+                <img src="https://images.pexels.com/photos/33197289/pexels-photo-33197289.jpeg" alt="غرفة فردية">
+            </div>
+        </div>
+        
+        <!-- ===== الأسهم للتنقل بين الكروت ===== -->
+        <button class="arrow left">←</button>
+        <button class="arrow right">→</button>
+
+        <!-- نقاط الدوتس لتحديد الكارد الحالي -->
+        <div class="dots" id="dots"></div>
+
+    </section>
+
+    <!-- ===== JavaScript للتفاعل ===== -->
+    <script>
+        // جمع جميع الكروت
+        const cards = document.querySelectorAll('.card');
+        const bg = document.getElementById('heroBg');
+        const title = document.getElementById('heroTitle');
+        const desc = document.getElementById('heroDesc');
+        const content = document.querySelector('.hero-content');
+        const dotsContainer = document.getElementById('dots');
+
+        // إنشاء الدوتس لكل كارد
+        cards.forEach((_, index) => {
+            const dot = document.createElement('span');
+            dot.classList.add('dot');
+            dot.addEventListener('click', () => changeSlide(index));
+            dotsContainer.appendChild(dot);
+        });
+
+        let currentIndex = 0;
+
+        function changeSlide(index) {
+            // ضبط المؤشر لتدوير السلايدر
+            if (index < 0) index = cards.length - 1;
+            if (index >= cards.length) index = 0;
+            currentIndex = index;
+
+            // تفعيل الدوت الحالي
+            const dots = document.querySelectorAll('.dot');
+            dots.forEach(d => d.classList.remove('active'));
+            dots[currentIndex].classList.add('active');
+
+            const card = cards[index];
+
+            // تفعيل الكارد الحالي
+            cards.forEach(c => c.classList.remove('active'));
+            card.classList.add('active');
+
+            // أنيميشن الخلفية
+            bg.classList.add('hide');
+            setTimeout(() => {
+                bg.style.backgroundImage = `url("${card.dataset.img}")`;
+                bg.classList.remove('hide');
+            }, 400);
+
+            // أنيميشن النص
+            content.classList.remove('animate');
+            void content.offsetWidth; // reset animation
+            title.textContent = card.dataset.title;
+            desc.textContent = card.dataset.desc;
+            content.classList.add('animate');
+        }
+
+        // الأسهم للتنقل
+        document.querySelector('.arrow.right').addEventListener('click', () => changeSlide(currentIndex - 1));
+        document.querySelector('.arrow.left').addEventListener('click', () => changeSlide(currentIndex + 1));
+
+        // الضغط على الكارد لتفعيل السلايد
+        cards.forEach((card, index) => {
+            card.addEventListener('click', () => changeSlide(index));
+        });
+
+        // تفعيل أول كارد عند التحميل
+        changeSlide(0);
+
+        // التفاعل مع لوحة المفاتيح
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') changeSlide(currentIndex - 1);
+            else if (e.key === 'ArrowLeft') changeSlide(currentIndex + 1);
+        });
+    </script>
+</body>
+</html>

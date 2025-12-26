@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <!-- إعدادات الترميز ودعم اللغة العربية والاتجاه من اليمين لليسار -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <!-- عنوان الصفحة -->
+    <title>التراث والتميّز | فندق خمس نجوم</title>
+
+    <!-- مكتبة الأيقونات Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- خط Tajawal العربي -->
+    <link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+
+    <!-- ملف التنسيقات الخارجي -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- ================= القسم الرئيسي (الهيدر) ================= -->
+<section>
+<header>
+
+    <!-- فيديو الخلفية -->
+    <video autoplay muted loop id="bg-video">
+        <source src="video/14290751_1920_1080_60fps.mp4" type="video/mp4">
+    </video>
+
+    <!-- ================= شريط التنقل ================= -->
+    <nav>
+
+        <!-- شعار الفندق -->
+        <div class="logo">
+            <img src="images/photo_2025-12-25_20-14-03.jpg" alt="شعار الفندق" width="100" height="100">
+        </div>
+
+        <!-- زر القائمة للموبايل -->
+        <button id="mobileMenuBtn" class="mobile-menu-btn" aria-label="فتح القائمة">
+            <i class="fas fa-bars"></i>
+        </button>
+
+        <!-- القائمة الرئيسية -->
+        <div id="navMenu" class="nav-menu">
+            <div class="nav-links">
+                <a class="nav-link" href="#">الرئيسية</a>
+                <a class="nav-link" href="rooms.html">الغُرف</a>
+                <a class="nav-link" href="services.html">الخدمات</a>
+                <a class="nav-link" href="offers.html">العروض</a>
+                <a class="nav-link" href="#location">الموقع</a>
+                <a class="nav-link" href="#contact-us">اتصل بنا</a>
+                <a class="nav-link" href="login.html">تسجيل دخول</a>
+            </div>
+
+            <!-- زر الحجز داخل قائمة الموبايل -->
+            <a class="book-btn menu-book-btn" href="Booking.html">إحجز الآن</a>
+        </div>
+
+        <!-- زر الحجز للشاشات الكبيرة -->
+        <a class="book-btn desktop-book-btn" href="Booking.html">إحجز الآن</a>
+    </nav>
+
+    <!-- ================= النص الترويجي ================= -->
+    <div class="promo-text">
+        <h1>اكتشف الفخامة والراحة في فندقنا</h1>
+        <p>
+            انعم بإقامة لا تُنسى في قلب المدينة، حيث تلتقي الأناقة بالخدمة الشخصية
+        </p>
+
+        <!-- مميزات الفندق -->
+        <div class="features-container">
+            <div class="f">
+                <i class="fa-solid fa-star my-icon"></i>
+                <h4>فخامة خمس نجوم</h4>
+            </div>
+            <div class="f">
+                <i class="fa-solid fa-location-dot my-icon"></i>
+                <h4>موقع مميز</h4>
+            </div>
+            <div class="f">
+                <i class="fa-solid fa-award my-icon"></i>
+                <h4>حاصل على جوائز</h4>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= أزرار التفاعل ================= -->
+    <div class="action-buttons">
+        <button class="b">
+            <i class="fa-solid fa-house"></i> استكشاف الغرف
+        </button>
+        <button class="b">
+            <i class="fa-regular fa-star"></i> عرض المرافق
+        </button>
+    </div>
+
+    <!-- ================= الإحصائيات ================= -->
+    <div class="stats-container">
+        <div class="stat-item">
+            <h1 class="counter" data-target="250">0</h1>
+            <p>غرفة فاخرة</p>
+        </div>
+        <div class="stat-item">
+            <h1 class="counter" data-target="15">0</h1>
+            <p>سنة خبرة</p>
+        </div>
+        <div class="stat-item">
+            <h1 class="counter" data-target="98">0</h1>
+            <p>رضا النزلاء</p>
+        </div>
+    </div>
+
+</header>
+</section>
+
+<!-- ================= قسم التراث والتميّز ================= -->
+ <section class="heritage-section"> 
+    <div class="heritage-content">
+        <h3 class="heritage-subtitle">التراث والتميّز</h3>
+        <h1 class="heritage-title">إكتشف عالم الضيافة الراقية لدينا</h1>
+        
+        <div class="heritage-description">
+            <p class="description-text">اختبر الفخامة التي لا تُضاهى في فندقنا ، حيث يلتقي الرقي الكلاسيكي بالأناقة العصرية. لأكثر من أربعة عقود، نُقدّم تجارب لا تُنسى من خلال خدمة استثنائية واهتمام دقيق بكل التفاصيل</p>
+            <p class="description-text">لقد نالت التزامنا بالتميّز تقديرًا من جوائز الضيافة العالمية المرموقة، مما يجعلنا الخيار المفضل للضيوف الباحثين عن الراحة والتميّز.</p>
+        </div>
+        
+        <div class="features-row">
+            <div class="feature-item">
+                <div class="feature-icon-box">
+                    <i class="fa-solid fa-hotel feature-icon"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">الجناح الفاخر </h3>
+                    <p class="feature-description">إقامات فاخرة مع إطلالات بانورامية على المدينة</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon-box">
+                    <i class="fa-solid fa-star feature-icon"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">خدمة حائزة على جوائز</h3>
+                    <p class="feature-description">ضيافة شخصية تتجاوز كل التوقعات</p>
+                </div>
+            </div>
+        </div>
+        
+        <div class="features-row second-row">
+            <div class="feature-item">
+                <div class="feature-icon-box">
+                    <i class="fa-solid fa-utensils feature-icon"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">مطاعم إيليت </h3>
+                    <p class="feature-description">تجارب طهي استثنائية مقدمة من أشهر الطهاة</p>
+                </div>
+            </div>
+            
+            <div class="feature-item">
+                <div class="feature-icon-box">
+                    <i class="fa-solid fa-location-dot feature-icon"></i>
+                </div>
+                <div class="feature-content">
+                    <h3 class="feature-title">الموقع المتميز</h3>
+                    <p class="feature-description">يقع في قلب المنطقة الثقافية للمدينة</p>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+
+</section>
+
+<footer class="footer" id="location" >
+  <div class="footer-container">
+
+    <div class="footer-columns">
+
+      <section class="footer-box">
+<h2>فندق خمس نجوم</h2>
+        <p>طرابلس المدينة القديمة</p>
+        <p>الهاتف: +1 5589 55488 55</p>
+        <p>البريد الإلكتروني: info@example.com</p>
+      </section>
+
+      <section class="footer-box">
+        <h2>روابط مفيدة</h2>
+        <ul>
+          <li><a href="index.html">الرئيسية</a></li>
+          <li><a href="about.html">من نحن</a></li>
+          <li><a href="services.html">الخدمات</a></li>
+          <li><a href="terms.html">شروط الاستخدام</a></li>
+          <li><a href="privacy.html">سياسة الخصوصية</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-box">
+        <h2>خدمات الفندق</h2>
+        <ul>
+          <li><a href="#">حجز الغرف</a></li>
+          <li><a href="#">المطعم</a></li>
+          <li><a href="#">السبا</a></li>
+          <li><a href="#">الفعاليات</a></li>
+          <li><a href="#">خدمة الغرف</a></li>
+        </ul>
+      </section>
+
+      <section class="footer-box">
+        <h2>الدعم والمساعدة</h2>
+        <ul>
+          <li><a href="#">الأسئلة الشائعة</a></li>
+          <li><a href="#">خدمة العملاء</a></li>
+          <li><a href="#">الشكاوى</a></li>
+          <li><a href="#">سياسة الحجز</a></li>
+          <li><a href="#">اتصل بنا</a></li>
+        </ul>
+      </section>
+
+    </div>
+
+    <div class="footer-bottom" id="contact-us">
+      <p>© 2025 جميع الحقوق محفوظة | MyWebsite</p>
+
+      <nav class="social-links">
+        <div><a href="#"><i class="fa-brands fa-linkedin-in"></i></a></div>
+        <div><a href="#"><i class="fa-brands fa-facebook"></i></a></div>
+        <div><a href="#"><i class="fa-brands fa-instagram"></i></a></div>
+        <div><a href="#"><i class="fa-brands fa-whatsapp"></i></a></div>
+      </nav>
+    </div>
+
+  </div>
+</footer>
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+
+    /* ================= القائمة المتنقلة ================= */
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const navMenu = document.getElementById('navMenu');
+
+    mobileMenuBtn.addEventListener('click', function () {
+        navMenu.classList.toggle('active');
+
+        const icon = this.querySelector('i');
+        icon.classList.toggle('fa-bars');
+        icon.classList.toggle('fa-times');
+    });
+
+
+    /* ================= العدادات مع تأخير وسلاسة ================= */
+
+    const counters = document.querySelectorAll('.counter');
+
+    function animateCounter(counter, target, duration) {
+        let start = 0;
+        const increment = target / (duration / 20);
+
+        const timer = setInterval(() => {
+            start += increment;
+
+            if (start >= target) {
+                counter.textContent = formatNumber(target);
+                clearInterval(timer);
+            } else {
+                counter.textContent = formatNumber(Math.floor(start));
+            }
+        }, 20);
+    }
+
+    function formatNumber(value) {
+        if (value === 250) return value + '+';
+        if (value === 15) return value + '+';
+        if (value === 98) return value + '%';
+        return value;
+    }
+
+    /* تشغيل العد بعد تأخير */
+    setTimeout(() => {
+        counters.forEach(counter => {
+            const target = parseInt(counter.dataset.target);
+
+            let duration;
+            switch (target) {
+                case 250:
+                    duration = 2500; 
+                    break;
+                case 98:
+                    duration = 2000;
+                    break;
+                case 15:
+                    duration = 1500;
+                    break;
+                default:
+                    duration = 2000;
+            }
+
+            animateCounter(counter, target, duration);
+        });
+    }, 800); //  تأخير قبل بدء العد (0.8 ثانية)
+
+});
+</script>
+
+
+
+
+</body>
+</html>

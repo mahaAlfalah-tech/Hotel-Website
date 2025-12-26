@@ -1,0 +1,205 @@
+  /* =========================================
+   متغيرات الألوان والانتقالات
+========================================= */
+  :root {
+            --primary-dark: #38081d;
+            --pink-light: #ec91b8;
+            --accent-gold: #d4af37;
+            --white: #ffffff;
+            --transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+/* الإعدادات العامة */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Poppins', 'Cairo', sans-serif; /* أضفت Cairo ليدعم العربية بشكل أفضل */
+}
+
+body {
+    min-height: 100vh;
+    background: linear-gradient(to left, #6b324b, #d57fa5);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    color: #fff;
+}
+/* =========================================
+   الحاوية الأساسية للتطبيق
+========================================= */
+.app {
+    width: 100%;
+    max-width: 1100px;
+    background: rgba(255, 255, 255, 0.05);/* خلفية شبه شفافة */
+    border-radius: 24px;
+    overflow: hidden;
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.4);
+    backdrop-filter: blur(5px);
+}
+
+/* الهيدر */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 5%;
+    flex-wrap: wrap; /* للسماح بالعناصر بالنزول في الشاشات الصغيرة جداً */
+    gap: 15px;
+}
+
+.logo {
+    font-weight: 700;
+    font-size: 1.5rem;
+    letter-spacing: 1px; 
+    font-weight: 900; font-size: 1.4rem; color: var(--pink-light);
+   
+}
+
+nav a {
+    color: #fff;
+    text-decoration: none;
+    margin-right: 20px;
+    font-size: 14px;
+    transition: 0.3s;
+    opacity: 0.8;
+}
+
+nav a:hover { opacity: 1;
+     text-shadow: 0 0 10px  #d4af37;
+     color: #d4af37;
+     }
+
+
+.hero {
+    position: relative;
+    padding: 60px 5%;
+    background:  linear-gradient(to left, #6b324b58, #d57fa642),
+                url('images/photo_2025-12-25_20-28-11.jpg') center/cover no-repeat;
+    min-height: 550px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+}
+
+.hero-content h1 {
+    font-size: clamp(1.8rem, 5vw, 2.8rem); /* حجم خط مرن */
+    margin-bottom: 15px;
+    max-width: 500px;
+}
+
+.hero-content p {
+    font-size: 1rem;
+    max-width: 450px;
+    line-height: 1.6;
+    opacity: 0.9;
+}
+
+
+.form {
+    background-color: rgba(82, 38, 57, 0.85);
+    backdrop-filter: blur(15px);
+    border-radius: 20px;
+    padding: 25px;
+    margin-top: 200px;
+    border: 1px solid rgba(236, 145, 184, 0.3);
+}
+
+.form-grid {
+    border: none;
+    display: grid;
+    /* تقسيم الشاشة: 4 أعمدة في الشاشات الكبيرة */
+    grid-template-columns: repeat(4, 1fr) auto;
+    gap: 15px;
+    align-items: flex-end;
+}
+
+.form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.form-group label {
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.form input, .form select {
+    width: 100%;
+    border: 2px solid #ec91b8;
+    border-radius: 10px;
+    background-color: #522639;
+    padding: 12px;
+    color: white;
+    outline: none;
+    transition: 0.3s;
+}
+
+.form input:focus, .form select:focus {
+    border-color: #fff;
+    box-shadow: 0 0 8px rgba(236, 145, 184, 0.5);
+}
+
+/* زر البحث */
+.booking {
+    background-color: #ec91b8;
+    color: white;
+    border: none;
+    padding: 12px 30px;
+    border-radius: 10px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    width: 100%;
+    min-width: 120px;
+}
+.booking a{
+  text-decoration: none;
+  color: #fff;
+}
+.booking:hover {
+    background-color: #d57fa5;
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Responsive Media Queries --- */
+
+/* للشاشات المتوسطة (التابلت) */
+@media (max-width: 1024px) {
+    .form-grid {
+        grid-template-columns: repeat(2, 1fr); /* عمودين فقط */
+    }
+    .btn-container {
+        grid-column: span 2; /* الزر يأخذ العرض كامل */
+    }
+}
+
+/* للشاشات الصغيرة (الجوال) */
+@media (max-width: 600px) {
+    header {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    nav { margin-top: 10px; }
+    nav a { margin: 0 10px; }
+
+    .hero {
+        padding: 30px 20px;
+        min-height: auto;
+    }
+
+    .form-grid {
+        grid-template-columns: 1fr; /* عمود واحد فقط */
+    }
+    
+    .btn-container {
+        grid-column: span 1;
+    }
+
+    .hero-content h1 {
+        font-size: 1.8rem;
+    }
+}
